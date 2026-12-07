@@ -42,7 +42,7 @@ Retrieve Netflix household update confirmation emails.
 ### Message Processing
 
 1. **Select** — Open `INBOX` read-only, refreshing the message count
-2. **Read** — Fetch messages newest to oldest until one is older than `MaxEmailAge`
+2. **Read** — Fetch messages newest to oldest until one is older than `MaximumEmailAge`
 3. **Filter** — Subject contains "How to update your Netflix Household"
 4. **Deduplicate** — Compare `email.Date` with `lastConfirmationEmailDateTime` as offset-bearing values
 5. **Extract** — Regex match for the `UPDATE_HOUSEHOLD_REQUESTED_OTP_CTA` URL in the HTML body

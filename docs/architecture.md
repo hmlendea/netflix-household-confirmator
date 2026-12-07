@@ -66,14 +66,14 @@ This document elaborates on the root [ARCHITECTURE.md](../ARCHITECTURE.md) with 
 - `LogIn()`: Disconnects any still-connected client, then connects over SSL/TLS and authenticates with username/password
 - `LogOut()`: Disconnects and disposes the `ImapClient`
 - `GetHouseholdConfirmationUrl()`: Retrieves recent emails, filters by subject, extracts URL from newest qualifying message
-- `RetrieveRecentEmails()`: Opens inbox read-only, iterates from newest to oldest, stops at first message older than `MaxEmailAge` seconds; retries recoverable failures through `LogIn()`
+- `RetrieveRecentEmails()`: Opens inbox read-only, iterates from newest to oldest, stops at first message older than `MaximumEmailAge` seconds; retries recoverable failures through `LogIn()`
 - `ExtractConfirmationUrlFromEmail()`: Removes newlines from the HTML body and delegates to `ConfirmationUrlExtractor`, which applies the regex and HTML-decodes the captured URL ending with `UPDATE_HOUSEHOLD_REQUESTED_OTP_CTA`
 
 **State:**
 - `lastConfirmationEmailDateTime` (private `DateTimeOffset`, initialised to `DateTimeOffset.Now` at construction) — tracks the most recently processed matching email instant for duplicate suppression within the process lifetime
 
 **Email Selection Algorithm:**
-1. Retrieve messages from inbox (newest first) until `MaxEmailAge` cutoff
+1. Retrieve messages from inbox (newest first) until `MaximumEmailAge` cutoff
 2. Filter messages whose subject contains exact text "How to update your Netflix Household" (case-sensitive)
 3. Read the offset-bearing `email.Date` value
 4. Compare against `lastConfirmationEmailDateTime` — must be strictly greater

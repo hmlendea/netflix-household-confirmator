@@ -2,9 +2,11 @@ namespace NetflixHouseholdConfirmator.Configuration
 {
     public sealed class DebugSettings
     {
-        public string CrashScreenshotFileName { get; set; }
+        public static string SectionName => "debugSettings";
 
-        public string CrashPageFileName { get; set; }
+        public string CrashScreenshotFileName { get; set; } = string.Empty;
+
+        public string CrashPageFileName { get; set; } = string.Empty;
 
         public bool IsDebugMode { get; set; }
 

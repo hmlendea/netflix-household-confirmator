@@ -106,7 +106,7 @@ netflix-household-confirmator/
 |------|---------|------------|
 | `BotSettings.cs` | `botSettings` | `PageLoadTimeout` (int, seconds) |
 | `DebugSettings.cs` | `debugSettings` | `CrashScreenshotFileName` (string), `CrashPageFileName` (string), `IsDebugMode` (bool), computed `IsHeadless`, `IsCrashScreenshotEnabled`, `IsCrashPageEnabled` |
-| `ImapSettings.cs` | `imapSettings` | `Server` (string), `Port` (int), `Username` (string), `Password` (string), `MaxEmailAge` (int, seconds) |
+| `ImapSettings.cs` | `imapSettings` | `Server` (string), `Port` (int), `Username` (string), `Password` (string), `MaximumEmailAge` (int, seconds) |
 
 ### NetflixHouseholdConfirmator/Logging
 
@@ -115,7 +115,7 @@ netflix-household-confirmator/
 | File | Purpose |
 |------|---------|
 | `MyOperation.cs` | Operation categories: `EmailLogIn`, `EmailLogOut`, `HouseholdConfirmation`, `ListenForConfirmationRequests` |
-| `MyLogInfoKey.cs` | Structured log fields: `Server`, `Port`, `Username`, `Password`, `MaxAge` |
+| `MyLogInfoKey.cs` | Structured log fields: `Server`, `Port`, `Username`, `Password`, `MaximumAge` |
 
 ### NetflixHouseholdConfirmator/Service
 

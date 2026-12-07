@@ -29,7 +29,7 @@ namespace NetflixHouseholdConfirmator.UnitTests.Service.Processors
                 Port = 613,
                 Username = "ilarion.pintilie@nucilandia.ro",
                 Password = "NucileRullz!",
-                MaxEmailAge = MaximumEmailAgeSeconds
+                MaximumEmailAge = MaximumEmailAgeSeconds
             };
             loggerMock = new();
             emailProcessor = new(imapSettings, loggerMock.Object);

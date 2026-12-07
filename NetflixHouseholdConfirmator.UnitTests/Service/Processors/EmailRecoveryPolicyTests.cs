@@ -15,35 +15,35 @@ namespace NetflixHouseholdConfirmator.UnitTests.Service.Processors
     public sealed class EmailRecoveryPolicyTests
     {
         [Test]
-        public void GivenARecoverableConnectionFailure_WhenInspectingIt_ThenItIsRecoverable()
+        public static void GivenARecoverableConnectionFailure_WhenInspectingIt_ThenItIsRecoverable()
             => AssertRecoverable(new IOException("Connection timed out"));
 
         [Test]
-        public void GivenARecoverableSocketFailure_WhenInspectingIt_ThenItIsRecoverable()
+        public static void GivenARecoverableSocketFailure_WhenInspectingIt_ThenItIsRecoverable()
             => AssertRecoverable(new SocketException((int)SocketError.TimedOut));
 
         [Test]
-        public void GivenARecoverableTimeout_WhenInspectingIt_ThenItIsRecoverable()
+        public static void GivenARecoverableTimeout_WhenInspectingIt_ThenItIsRecoverable()
             => AssertRecoverable(new TimeoutException("The operation has timed out"));
 
         [Test]
-        public void GivenADroppedServerConnection_WhenInspectingIt_ThenItIsRecoverable()
+        public static void GivenADroppedServerConnection_WhenInspectingIt_ThenItIsRecoverable()
             => AssertRecoverable(new ImapProtocolException("The IMAP server has unexpectedly disconnected."));
 
         [Test]
-        public void GivenAStaleSession_WhenInspectingIt_ThenItIsRecoverable()
+        public static void GivenAStaleSession_WhenInspectingIt_ThenItIsRecoverable()
             => AssertRecoverable(new ServiceNotConnectedException());
 
         [Test]
-        public void GivenAnExpiredAuthentication_WhenInspectingIt_ThenItIsRecoverable()
+        public static void GivenAnExpiredAuthentication_WhenInspectingIt_ThenItIsRecoverable()
             => AssertRecoverable(new ServiceNotAuthenticatedException());
 
         [Test]
-        public void GivenAnUnrelatedFailure_WhenInspectingIt_ThenItIsNotRecoverable()
+        public static void GivenAnUnrelatedFailure_WhenInspectingIt_ThenItIsNotRecoverable()
             => AssertNotRecoverable(new InvalidOperationException("All went well, until it didn't"));
 
         [Test]
-        public void GivenAMalformedEmailValue_WhenInspectingIt_ThenItIsNotRecoverable()
+        public static void GivenAMalformedEmailValue_WhenInspectingIt_ThenItIsNotRecoverable()
             => AssertNotRecoverable(new FormatException("The date is not a date"));
 
         private static void AssertRecoverable(Exception exception)

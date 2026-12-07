@@ -40,7 +40,7 @@ namespace NetflixHouseholdConfirmator.IntegrationTests.Configuration
                 Assert.That(imapSettings.Port, Is.EqualTo(993));
                 Assert.That(imapSettings.Username, Is.EqualTo("[[IMAP_USERNAME]]"));
                 Assert.That(imapSettings.Password, Is.EqualTo("[[IMAP_PASSWORD]]"));
-                Assert.That(imapSettings.MaxEmailAge, Is.EqualTo(1800));
+                Assert.That(imapSettings.MaximumEmailAge, Is.EqualTo(1800));
             });
         }
     }

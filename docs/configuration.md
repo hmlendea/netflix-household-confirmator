@@ -32,6 +32,8 @@ The application reads `appsettings.json` from its working directory during start
 
 **Class:** `NetflixHouseholdConfirmator.Configuration.ImapSettings`
 
+**Property:** `MaximumEmailAge` binds from `maxEmailAge`.
+
 #### debugSettings
 
 | Key | Type | Default | Required | Description |
@@ -61,19 +63,20 @@ The application reads `appsettings.json` from its working directory during start
 **Location:** `NetflixHouseholdConfirmator/Program.cs` → `LoadConfiguration()`
 
 ```csharp
-IConfiguration config = new ConfigurationBuilder()
+IConfiguration configuration = new ConfigurationBuilder()
     .AddJsonFile("appsettings.json", true, true)
     .Build();
 
-config.Bind(nameof(BotSettings), botSettings);
-config.Bind(nameof(DebugSettings), debugSettings);
-config.Bind(nameof(ImapSettings), imapSettings);
-config.Bind(nameof(NuciLoggerSettings), loggerSettings);
+configuration.GetSection(BotSettings.SectionName).Bind(botSettings);
+configuration.GetSection(DebugSettings.SectionName).Bind(debugSettings);
+configuration.GetSection(ImapSettings.SectionName).Bind(imapSettings);
+configuration.GetSection(nameof(NuciLoggerSettings)).Bind(loggerSettings);
 ```
 
-- File is optional (`optional: true`) — missing file produces default/empty settings
+- File is optional (`optional: true`) — missing file produces settings defaults
 - Reload on change is enabled (`reloadOnChange: true`) but **settings objects are not re-bound** after initial load
-- Section names match class names exactly (case-sensitive)
+- Section names are exposed by each settings class; JSON uses canonical camelCase names
+- Required settings are validated before the browser and service are started
 
 ## Reload Behaviour
 
@@ -92,7 +95,7 @@ The IMAP password is read directly from `appsettings.json`. Security recommendat
 
 The application logs the following configuration values during operation:
 - IMAP server, port, and username (via `MyLogInfoKey.Server`, `Port`, `Username`)
-- **IMAP password is NOT logged** (excluded from `LogInfo` in `EmailProcessor.LogIn`)
+- **IMAP password is NOT logged** (excluded from `LogInfo` in `EmailProcessor.LogIn`); the password key is marked sensitive for any future structured use
 
 File logs and crash screenshots can still contain sensitive operational context and require filesystem protection and retention management.
 
@@ -125,12 +128,7 @@ File logs and crash screenshots can still contain sensitive operational context 
 
 ## Configuration Validation
 
-**Current implementation:** No explicit validation. Missing or invalid values result in:
-- Default values for value types (0 for int, false for bool)
-- Null for reference types (string)
-- Runtime failures when the values are used (e.g., null server → IMAP connection failure)
-
-**Recommended improvement:** Add validation in `LoadConfiguration` or use data annotations with a validation library.
+**Current implementation:** `Program.LoadConfiguration()` validates required IMAP settings, the IMAP port, the maximum email age, and the browser page-load timeout before starting the browser and service. Invalid values throw `ArgumentException` or `ArgumentOutOfRangeException` with the affected setting name.
 
 ## Environment Variable Override
 

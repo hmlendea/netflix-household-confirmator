@@ -1,11 +1,13 @@
 using System;
+
+using NuciLog.Core;
+
 using NetflixHouseholdConfirmator.Logging;
 using NetflixHouseholdConfirmator.Service.Processors;
-using NuciLog.Core;
 
 namespace NetflixHouseholdConfirmator.Service
 {
-    public class HouseholdConfirmator(
+    public sealed class HouseholdConfirmator(
         IEmailProcessor emailProcessor,
         INetflixProcessor netflixProcessor,
         ILogger logger)
@@ -24,9 +26,9 @@ namespace NetflixHouseholdConfirmator.Service
 
                 try
                 {
-                    while(true)
+                    while (true)
                     {
-                        string confirmationUrl = emailProcessor.GetHouseholdConfirmationUrl();
+                        string? confirmationUrl = emailProcessor.GetHouseholdConfirmationUrl();
 
                         if (confirmationUrl is not null)
                         {
@@ -45,18 +47,7 @@ namespace NetflixHouseholdConfirmator.Service
                 }
                 finally
                 {
-                    try
-                    {
-                        emailProcessor.LogOut();
-                    }
-                    catch (Exception ex)
-                    {
-                        logger.Error(
-                            MyOperation.EmailLogOut,
-                            OperationStatus.Failure,
-                            "Failed to disconnect from the IMAP server during cleanup.",
-                            ex);
-                    }
+                    LogOutFromMailbox();
                 }
             }
             catch (Exception exception)
@@ -67,6 +58,22 @@ namespace NetflixHouseholdConfirmator.Service
                     exception);
 
                 throw;
+            }
+        }
+
+        private void LogOutFromMailbox()
+        {
+            try
+            {
+                emailProcessor.LogOut();
+            }
+            catch (Exception exception)
+            {
+                logger.Error(
+                    MyOperation.EmailLogOut,
+                    OperationStatus.Failure,
+                    "Failed to disconnect from the IMAP server during cleanup.",
+                    exception);
             }
         }
     }

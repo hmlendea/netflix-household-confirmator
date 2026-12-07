@@ -32,7 +32,7 @@ for (int emailIndex = inbox.Count - 1; emailIndex >= 0; emailIndex -= 1)
 {
     MimeMessage email = inbox.GetMessage(emailIndex);
 
-    if ((DateTime.Now - email.Date).TotalSeconds > imapSettings.MaxEmailAge)
+    if ((DateTime.Now - email.Date).TotalSeconds > imapSettings.MaximumEmailAge)
     {
         break;
     }
@@ -43,7 +43,7 @@ for (int emailIndex = inbox.Count - 1; emailIndex >= 0; emailIndex -= 1)
 
 - Reads messages from newest to oldest by index
 - Fetches the full `MimeMessage` for every inspected message
-- Stops at the first message older than `MaxEmailAge`, so older indexes are never fetched
+- Stops at the first message older than `MaximumEmailAge`, so older indexes are never fetched
 - Does not scan further indexes after the stop point
 
 ### Session Recovery
@@ -168,7 +168,7 @@ public static string Extract(string htmlBody)
 
 | Setting | Effect |
 |---------|--------|
-| `imapSettings.MaxEmailAge` | Search window; larger = more messages to scan |
+| `imapSettings.MaximumEmailAge` | Search window; larger = more messages to scan |
 | `imapSettings.Server/Port` | Connection target |
 | `imapSettings.Username/Password` | Authentication |
 

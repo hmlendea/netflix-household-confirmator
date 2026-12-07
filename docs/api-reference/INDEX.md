@@ -82,7 +82,7 @@ public interface IEmailProcessor
 
 **Algorithm:**
 1. `ImapClient.Inbox.Open(FolderAccess.ReadOnly)`
-2. Read messages newest-first by index, stopping at the first message older than `MaxEmailAge`
+2. Read messages newest-first by index, stopping at the first message older than `MaximumEmailAge`
 3. For each message (newest first):
    - Fetch full `MimeMessage`
    - If `Subject.Contains("How to update your Netflix Household")`:
@@ -191,7 +191,7 @@ public sealed class ImapSettings
     public int Port { get; set; }
     public string Username { get; set; }
     public string Password { get; set; }
-    public int MaxEmailAge { get; set; }
+    public int MaximumEmailAge { get; set; }
 }
 ```
 
@@ -203,7 +203,7 @@ public sealed class ImapSettings
 | `Port` | int | 993 | IMAP server port (SSL) |
 | `Username` | string | — | IMAP username (email) |
 | `Password` | string | — | IMAP password (app-specific) |
-| `MaxEmailAge` | int | 1800 | Max email age to search (seconds) |
+| `MaximumEmailAge` | int | 1800 | Maximum email age to search (seconds) |
 
 ## Logging Vocabulary
 
@@ -232,7 +232,7 @@ public sealed class MyLogInfoKey : LogInfoKey
     public static LogInfoKey Port => new MyLogInfoKey(nameof(Port));
     public static LogInfoKey Username => new MyLogInfoKey(nameof(Username));
     public static LogInfoKey Password => new MyLogInfoKey(nameof(Password)); // Never used
-    public static LogInfoKey MaxAge => new MyLogInfoKey(nameof(MaxAge));
+    public static LogInfoKey MaximumAge => new MyLogInfoKey(nameof(MaximumAge));
 }
 ```
 

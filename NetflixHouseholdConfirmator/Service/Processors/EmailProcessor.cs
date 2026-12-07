@@ -18,17 +18,14 @@ namespace NetflixHouseholdConfirmator.Service.Processors
         ImapSettings imapSettings,
         ILogger logger) : IEmailProcessor
     {
-        private readonly ImapSettings imapSettings = imapSettings;
-        private readonly ILogger logger = logger;
+        private const string HouseholdUpdateEmailSubject
+            = "How to update your Netflix Household";
+
+        private const int MaximumRetrievalAttempts = 3;
 
         private readonly ImapClient imapClient = new();
 
         private DateTimeOffset lastConfirmationEmailDateTime = DateTimeOffset.Now;
-
-        private static int MaximumRetrievalAttempts => 3;
-
-        private static string HouseholdUpdateEmailSubject
-            => "How to update your Netflix Household";
 
         public void LogIn()
         {
@@ -136,31 +133,59 @@ namespace NetflixHouseholdConfirmator.Service.Processors
                 logInfos);
         }
 
-        public string GetHouseholdConfirmationUrl()
+        public void Dispose()
+            => imapClient.Dispose();
+
+        public string? GetHouseholdConfirmationUrl()
         {
-            IEnumerable<MimeMessage> emails = RetrieveRecentEmails();
+            List<MimeMessage> emails = RetrieveRecentEmails();
 
             foreach (MimeMessage email in emails)
             {
-                if (email.Subject.Contains(HouseholdUpdateEmailSubject))
-                {
-                    DateTimeOffset emailDateTime = email.Date;
+                string? subject = email.Subject;
 
-                    if (emailDateTime > lastConfirmationEmailDateTime)
-                    {
-                        lastConfirmationEmailDateTime = emailDateTime;
-                        return ExtractConfirmationUrlFromEmail(email);
-                    }
+                if (subject is null)
+                {
+                    continue;
                 }
+
+                bool isHouseholdUpdateEmail = subject.Contains(
+                    HouseholdUpdateEmailSubject,
+                    StringComparison.Ordinal);
+
+                if (!isHouseholdUpdateEmail)
+                {
+                    continue;
+                }
+
+                DateTimeOffset emailDateTime = email.Date;
+
+                if (emailDateTime <= lastConfirmationEmailDateTime)
+                {
+                    continue;
+                }
+
+                lastConfirmationEmailDateTime = emailDateTime;
+
+                return ExtractConfirmationUrlFromEmail(email);
             }
 
             return null;
         }
 
-        private static string ExtractConfirmationUrlFromEmail(MimeMessage email)
-            => ConfirmationUrlExtractor.Extract(email.HtmlBody);
+        private static string? ExtractConfirmationUrlFromEmail(MimeMessage email)
+        {
+            string? htmlBody = email.HtmlBody;
 
-        private IEnumerable<MimeMessage> RetrieveRecentEmails()
+            if (htmlBody is null)
+            {
+                return null;
+            }
+
+            return ConfirmationUrlExtractor.Extract(htmlBody);
+        }
+
+        private List<MimeMessage> RetrieveRecentEmails()
         {
             int attempt = 1;
 
@@ -187,18 +212,18 @@ namespace NetflixHouseholdConfirmator.Service.Processors
             }
         }
 
-        private IEnumerable<MimeMessage> ReadRecentEmails()
+        private List<MimeMessage> ReadRecentEmails()
         {
             IMailFolder inbox = imapClient.Inbox;
             inbox.Open(FolderAccess.ReadOnly);
 
-            IList<MimeMessage> emails = [];
+            List<MimeMessage> emails = [];
 
             for (int emailIndex = inbox.Count - 1; emailIndex >= 0; emailIndex -= 1)
             {
                 MimeMessage email = inbox.GetMessage(emailIndex);
 
-                if ((DateTime.Now - email.Date).TotalSeconds > imapSettings.MaxEmailAge)
+                if ((DateTime.Now - email.Date).TotalSeconds > imapSettings.MaximumEmailAge)
                 {
                     break;
                 }

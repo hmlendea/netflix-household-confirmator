@@ -53,7 +53,7 @@ public sealed class ImapSettings
     public int Port { get; set; }
     public string Username { get; set; }
     public string Password { get; set; }
-    public int MaxEmailAge { get; set; }
+    public int MaximumEmailAge { get; set; }
 }
 ```
 - **Source:** `appsettings.json` → `imapSettings` section
@@ -140,7 +140,7 @@ public sealed class ImapSettings
     [Range(1, 65535)] public int Port { get; set; }
     [Required] public string Username { get; set; }
     [Required] public string Password { get; set; }
-    [Range(1, int.MaxValue)] public int MaxEmailAge { get; set; }
+    [Range(1, int.MaxValue)] public int MaximumEmailAge { get; set; }
 }
 ```
 
