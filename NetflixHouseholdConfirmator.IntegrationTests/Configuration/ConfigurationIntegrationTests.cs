@@ -32,8 +32,10 @@ namespace NetflixHouseholdConfirmator.IntegrationTests.Configuration
             {
                 Assert.That(botSettings.PageLoadTimeout, Is.EqualTo(90));
                 Assert.That(debugSettings.CrashScreenshotFileName, Is.EqualTo("crash.png"));
+                Assert.That(debugSettings.CrashPageFileName, Is.EqualTo("crash.html"));
                 Assert.That(debugSettings.IsDebugMode, Is.False);
                 Assert.That(debugSettings.IsCrashScreenshotEnabled, Is.True);
+                Assert.That(debugSettings.IsCrashPageEnabled, Is.True);
                 Assert.That(imapSettings.Server, Is.EqualTo("[[IMAP_SERVER]]"));
                 Assert.That(imapSettings.Port, Is.EqualTo(993));
                 Assert.That(imapSettings.Username, Is.EqualTo("[[IMAP_USERNAME]]"));

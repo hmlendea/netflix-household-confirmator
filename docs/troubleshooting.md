@@ -105,6 +105,13 @@
 3. Log file directory is writable
 4. WebDriver supports `ITakesScreenshot` (most do)
 
+### Crash Page Not Saved
+
+**Checks:**
+1. `debugSettings.crashPageFileName` not empty/null
+2. `debugSettings.IsCrashPageEnabled` returns `true`
+3. Log file directory is writable
+
 ## Log Analysis
 
 ### Enable Debug Logging

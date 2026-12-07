@@ -79,6 +79,7 @@ The project maintainers do not receive application data through a built-in proje
 The following documented controls or request procedures are available:
 - Disable persistent file logging by setting `nuciLoggerSettings.isFileOutputEnabled` to `false` — application logs remain non-persistent while the setting is disabled.
 - Disable crash screenshots by setting `debugSettings.crashScreenshotFileName` to an empty value — new failure screenshots are not saved.
+- Disable crash page source capture by setting `debugSettings.crashPageFileName` to an empty value — new failure page dumps are not saved.
 - Delete local configuration, logs, screenshots, and backups — the self-hosted instance operator controls these files and storage systems.
 - Submit a project security report through [GitHub Security Advisories](https://github.com/hmlendea/netflix-household-confirmator/security/advisories) — do not include credentials, confirmation URLs, mailbox contents, logs, screenshots, or other sensitive data.
 

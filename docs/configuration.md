@@ -37,6 +37,7 @@ The application reads `appsettings.json` from its working directory during start
 | Key | Type | Default | Required | Description |
 |-----|------|---------|----------|-------------|
 | `crashScreenshotFileName` | string | `crash.png` | No | Crash screenshot filename; empty value deactivates capture |
+| `crashPageFileName` | string | `crash.html` | No | Crash page source filename; empty value deactivates capture |
 | `isDebugMode` | boolean | `false` | No | Uses visible browser when `true`, headless when `false` |
 
 **Class:** `NetflixHouseholdConfirmator.Configuration.DebugSettings`
@@ -111,6 +112,7 @@ File logs and crash screenshots can still contain sensitive operational context 
   },
   "debugSettings": {
     "crashScreenshotFileName": "crash.png",
+    "crashPageFileName": "crash.html",
     "isDebugMode": false
   },
   "nuciLoggerSettings": {

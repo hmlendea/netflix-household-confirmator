@@ -8,10 +8,10 @@ The executable copies [appsettings.json](../NetflixHouseholdConfirmator/appsetti
 |---|---|---|
 | `botSettings` | `pageLoadTimeout` | Browser page-load timeout in seconds. |
 | `imapSettings` | `server`, `port`, `username`, `password`, `maxEmailAge` | IMAP endpoint, credentials, and recent-message window. |
-| `debugSettings` | `crashScreenshotFileName`, `isDebugMode` | Screenshot filename and visible/headless browser mode. |
+| `debugSettings` | `crashScreenshotFileName`, `crashPageFileName`, `isDebugMode` | Failure artefact filenames and visible/headless browser mode. |
 | `nuciLoggerSettings` | `minimumLevel`, `logFilePath`, `isFileOutputEnabled` | Logger filtering and file output. |
 
-`DebugSettings.IsHeadless` is the inverse of `IsDebugMode`. A non-blank screenshot filename enables screenshot capture; the screenshot is written beside the configured log file when the host handles a failure.
+`DebugSettings.IsHeadless` is the inverse of `IsDebugMode`. A non-blank screenshot filename enables screenshot capture and a non-blank page filename enables page source capture; both artefacts are written beside the configured log file when the host handles a failure.
 
 The repository configuration contains placeholders. Real IMAP credentials must not be committed. The password is passed to MailKit authentication but is not included in the connection `LogInfo`; server, port, and username are logged. Logs and screenshots can still contain sensitive operational context and require filesystem protection and retention management.
 

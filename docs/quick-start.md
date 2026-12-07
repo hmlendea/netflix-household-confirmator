@@ -40,6 +40,7 @@ dotnet build
      },
      "debugSettings": {
        "crashScreenshotFileName": "crash.png",
+       "crashPageFileName": "crash.html",
        "isDebugMode": false
      },
      "nuciLoggerSettings": {
@@ -98,6 +99,7 @@ Press `Ctrl+C` to stop gracefully.
 | IMAP authentication failed | Use app-specific password; verify server/port; check firewall |
 | "Element not found" | Netflix UI changed; update selectors in `NetflixProcessor.cs` |
 | Crash screenshot not saved | Check `debugSettings.crashScreenshotFileName` not empty; verify write permissions |
+| Crash page not saved | Check `debugSettings.crashPageFileName` not empty; verify write permissions |
 
 ## Development Mode
 

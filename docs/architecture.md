@@ -16,6 +16,7 @@ This document elaborates on the root [ARCHITECTURE.md](../ARCHITECTURE.md) with 
 - Invokes `ConfirmIncomingHouseholdUpdateRequests()` in a try/catch/finally block
 - Handles `AggregateException` by logging inner exceptions individually
 - Saves crash screenshot on failure when `DebugSettings.IsCrashScreenshotEnabled`
+- Saves crash page source on failure when `DebugSettings.IsCrashPageEnabled`
 - Quits WebDriver and writes shutdown event in `finally`
 
 **Key Implementation Details:**

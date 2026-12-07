@@ -52,6 +52,12 @@ The application maintains minimal in-memory state only. No persistent storage, d
 - **Write:** On fatal exception (if enabled)
 - **Overwrites:** Yes (single file)
 
+### Crash Page
+- **File:** `crash.html` (configurable)
+- **Format:** HTML page source
+- **Write:** On fatal exception (if enabled)
+- **Overwrites:** Yes (single file)
+
 ## No Persistent Stores
 
 | Store Type | Used? | Notes |
@@ -92,6 +98,7 @@ Exception or Ctrl+C
     → Catch in Main()
     → Log Fatal
     → SaveCrashScreenshot() (if enabled)
+    → SaveCrashPage() (if enabled)
     → finally:
         → webDriver.Quit()
         → EmailProcessor.LogOut() (via orchestrator finally)
@@ -135,6 +142,7 @@ if (emailDateTime > lastConfirmationEmailDateTime)
 | `appsettings.json` | Yes | Manual restore |
 | `logfile.log` | Optional | Rotate/archive |
 | `crash.png` | No | Overwritten on next crash |
+| `crash.html` | No | Overwritten on next crash |
 | In-memory state | No | Lost on restart (by design) |
 
 ## Scaling Implications

@@ -41,5 +41,23 @@ namespace NetflixHouseholdConfirmator.UnitTests.Configuration
                 debugSettings.IsCrashScreenshotEnabled,
                 Is.EqualTo(expectedIsCrashScreenshotEnabled));
         }
+
+        [TestCase(null, false)]
+        [TestCase("", false)]
+        [TestCase(" ", false)]
+        [TestCase("\t", false)]
+        [TestCase("\r\n", false)]
+        [TestCase("crash.html", true)]
+        [TestCase(" crash.html ", true)]
+        public void GivenACrashPageFileName_WhenCheckingWhetherCaptureIsEnabled_ThenTheExpectedValueIsReturned(
+            string? crashPageFileName,
+            bool expectedIsCrashPageEnabled)
+        {
+            debugSettings.CrashPageFileName = crashPageFileName!;
+
+            Assert.That(
+                debugSettings.IsCrashPageEnabled,
+                Is.EqualTo(expectedIsCrashPageEnabled));
+        }
     }
 }

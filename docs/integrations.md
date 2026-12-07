@@ -157,6 +157,7 @@ WebDriverInitialiser.InitialiseAvailableWebDriver(
 | Headless | `debugSettings.IsDebugMode` | Visible vs headless |
 | Page Load Timeout | `botSettings.PageLoadTimeout` | Navigation timeout |
 | Crash Screenshot | `debugSettings.CrashScreenshotFileName` | Screenshot on fatal |
+| Crash Page | `debugSettings.CrashPageFileName` | Page source on fatal |
 
 ### Error Handling
 

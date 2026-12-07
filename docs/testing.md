@@ -126,6 +126,7 @@ Examples:
 | BotSettings binds PageLoadTimeout | ✅ | — |
 | DebugSettings computes IsHeadless | ✅ | — |
 | DebugSettings computes IsCrashScreenshotEnabled | ✅ | — |
+| DebugSettings computes IsCrashPageEnabled | ✅ | — |
 | Configuration binds all sections | — | ✅ |
 
 ### Logging Vocabulary

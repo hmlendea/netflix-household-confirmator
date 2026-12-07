@@ -137,6 +137,7 @@ All failure stages verified to:
 | `botSettings.PageLoadTimeout` | `GoToUrl` timeout |
 | `debugSettings.IsDebugMode` | Headless vs visible browser |
 | `debugSettings.CrashScreenshotFileName` | Screenshot on fatal error |
+| `debugSettings.CrashPageFileName` | Page source on fatal error |
 
 ## Known Issues
 

@@ -105,7 +105,7 @@ netflix-household-confirmator/
 | File | Section | Properties |
 |------|---------|------------|
 | `BotSettings.cs` | `botSettings` | `PageLoadTimeout` (int, seconds) |
-| `DebugSettings.cs` | `debugSettings` | `CrashScreenshotFileName` (string), `IsDebugMode` (bool), computed `IsHeadless`, `IsCrashScreenshotEnabled` |
+| `DebugSettings.cs` | `debugSettings` | `CrashScreenshotFileName` (string), `CrashPageFileName` (string), `IsDebugMode` (bool), computed `IsHeadless`, `IsCrashScreenshotEnabled`, `IsCrashPageEnabled` |
 | `ImapSettings.cs` | `imapSettings` | `Server` (string), `Port` (int), `Username` (string), `Password` (string), `MaxEmailAge` (int, seconds) |
 
 ### NetflixHouseholdConfirmator/Logging

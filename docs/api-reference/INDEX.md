@@ -161,9 +161,11 @@ namespace NetflixHouseholdConfirmator.Configuration;
 public sealed class DebugSettings
 {
     public string CrashScreenshotFileName { get; set; }
+    public string CrashPageFileName { get; set; }
     public bool IsDebugMode { get; set; }
     public bool IsHeadless => !IsDebugMode;
     public bool IsCrashScreenshotEnabled => !string.IsNullOrWhiteSpace(CrashScreenshotFileName);
+    public bool IsCrashPageEnabled => !string.IsNullOrWhiteSpace(CrashPageFileName);
 }
 ```
 
@@ -172,9 +174,11 @@ public sealed class DebugSettings
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
 | `CrashScreenshotFileName` | string | `""` | Screenshot filename on fatal error; empty disables |
+| `CrashPageFileName` | string | `""` | Page source filename on fatal error; empty disables |
 | `IsDebugMode` | bool | `false` | Visible browser when `true`, headless when `false` |
 | `IsHeadless` | bool | computed | `!IsDebugMode` |
 | `IsCrashScreenshotEnabled` | bool | computed | `CrashScreenshotFileName` not empty |
+| `IsCrashPageEnabled` | bool | computed | `CrashPageFileName` not empty |
 
 ### ImapSettings
 
