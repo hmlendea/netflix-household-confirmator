@@ -23,27 +23,17 @@ namespace NetflixHouseholdConfirmator.IntegrationTests.Service
         private Mock<IWebProcessor> webProcessorMock = null!;
         private HouseholdConfirmator householdConfirmator = null!;
 
-        private static string ConfirmationEmailSubject
-            => "How to update your Netflix Household";
-
         private static string ConfirmationUrl
             => "https://test.nucilandia.ro/UPDATE_HOUSEHOLD_REQUESTED_OTP_CTA";
 
         private static string ConfirmButtonSelector
             => Select.ByXPath("//button[@data-uia='set-primary-location-action']");
 
-        private static string DateReceivedHeaderName => "DateReceived";
-
-        private static string DefaultTimestampFormat
-            => "yyyy'-'MM'-'dd'T'HH':'mm':'ss.fffffffK";
-
         private static string ExceptionMessage
             => "All went well, until it didn't";
 
         private static string LocationDetailsSelector
             => Select.ByXPath("//div[@data-uia='location-details']");
-
-        private static int MaximumEmailAgeSeconds => 64;
 
         private static string PollingStoppedMessage => "Polling stopped.";
 
@@ -291,15 +281,11 @@ namespace NetflixHouseholdConfirmator.IntegrationTests.Service
                 Times.Once);
         }
 
-
-
         private void AssertPollingStops()
             => Assert.That(
                 () => householdConfirmator.ConfirmIncomingHouseholdUpdateRequests(),
                 Throws.TypeOf<InvalidOperationException>()
                     .With.Message.EqualTo(PollingStoppedMessage));
-
-
 
         private void ConfigureBrowserFailure(
             BrowserFailureStage failureStage,

@@ -39,7 +39,7 @@ Defined in `NetflixHouseholdConfirmator.Logging.MyLogInfoKey`:
 | `Port` | int | `ImapSettings.Port` | `EmailLogIn`, `EmailLogOut` |
 | `Username` | string | `ImapSettings.Username` | `EmailLogIn`, `EmailLogOut` |
 | `Password` | string | `ImapSettings.Password` | **Never logged** (excluded intentionally) |
-| `MaxAge` | int | `ImapSettings.MaxEmailAge` | Not currently used |
+| `MaximumAge` | int | `ImapSettings.MaximumEmailAge` | Not currently used |
 
 ## Log Output Format
 

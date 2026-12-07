@@ -24,7 +24,7 @@ The listener's `try` begins after login and start logging. Exceptions from polli
 
 ## Email Selection Algorithm
 
-`EmailProcessor.RetrieveRecentEmails` opens the IMAP inbox read-only and reads messages from `Count - 1` down to zero. It stops at the first message whose `Date` is older than `ImapSettings.MaxEmailAge` seconds relative to `DateTime.Now`; it does not inspect older indexes after that point.
+`EmailProcessor.RetrieveRecentEmails` opens the IMAP inbox read-only and reads messages from `Count - 1` down to zero. It stops at the first message whose `Date` is older than `ImapSettings.MaximumEmailAge` seconds relative to `DateTime.Now`; it does not inspect older indexes after that point.
 
 `GetHouseholdConfirmationUrl` then examines the retrieved messages in newest-first order:
 

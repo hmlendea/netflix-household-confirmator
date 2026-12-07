@@ -1,8 +1,11 @@
 using System;
-using NetflixHouseholdConfirmator.Logging;
+
 using NuciLog.Core;
+
 using NuciWeb;
 using NuciWeb.Automation;
+
+using NetflixHouseholdConfirmator.Logging;
 
 namespace NetflixHouseholdConfirmator.Service.Processors
 {

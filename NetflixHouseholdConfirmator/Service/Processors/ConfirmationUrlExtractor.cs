@@ -4,27 +4,28 @@ using System.Text.RegularExpressions;
 
 namespace NetflixHouseholdConfirmator.Service.Processors
 {
-    public static class ConfirmationUrlExtractor
+    public static partial class ConfirmationUrlExtractor
     {
-        private static string ConfirmationUrlPattern
-            => ".*(https://[^ ]*UPDATE_HOUSEHOLD_REQUESTED_OTP_CTA).*";
+        private const string ConfirmationUrlReplacement = "$1";
 
-        private static string ConfirmationUrlReplacement => "$1";
+        [GeneratedRegex(
+            ".*(https://[^ ]*UPDATE_HOUSEHOLD_REQUESTED_OTP_CTA).*",
+            RegexOptions.Singleline,
+            matchTimeoutMilliseconds: 1000)]
+        private static partial Regex ConfirmationUrlRegex();
 
         public static string Extract(string htmlBody)
         {
-            string normalisedBody = htmlBody.Replace(Environment.NewLine, string.Empty);
-            string extractedUrl = Regex.Replace(
-                normalisedBody,
-                ConfirmationUrlPattern,
+            string normalisedBody = ConfirmationUrlRegex().Replace(
+                htmlBody,
                 ConfirmationUrlReplacement);
 
-            if (string.Equals(extractedUrl, normalisedBody, StringComparison.Ordinal))
+            if (string.Equals(normalisedBody, htmlBody, StringComparison.Ordinal))
             {
-                return normalisedBody;
+                return htmlBody;
             }
 
-            return WebUtility.HtmlDecode(extractedUrl);
+            return WebUtility.HtmlDecode(normalisedBody);
         }
     }
 }

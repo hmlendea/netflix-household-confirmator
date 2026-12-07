@@ -162,7 +162,7 @@ private DateTimeOffset lastConfirmationEmailDateTime = DateTimeOffset.Now;
 
 **GetHouseholdConfirmationUrl():**
 1. Open inbox read-only: `Inbox.Open(FolderAccess.ReadOnly)`
-2. Read messages newest-first by index, stopping at the first message older than `MaxEmailAge`
+2. Read messages newest-first by index, stopping at the first message older than `MaximumEmailAge`
 3. For each message (newest first):
    - Fetch full MimeMessage
    - If subject contains "How to update your Netflix Household":

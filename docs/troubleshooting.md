@@ -170,7 +170,7 @@ options.AddArgument("--window-size=1920,1080");
 **Symptom:** `ImapCommandException` or repeated timeout in `GetHouseholdConfirmationUrl`
 
 **Mitigation:**
-- Increase `imapSettings.maxEmailAge` to reduce search scope
+- Increase `imapSettings.maxEmailAge` to extend the search scope
 - Check network stability to IMAP server
 - Transient timeouts are retried up to three times automatically; if they persist, check the upstream mail service
 

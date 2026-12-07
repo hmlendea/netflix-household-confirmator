@@ -42,7 +42,7 @@ for (int emailIndex = inbox.Count - 1; emailIndex >= 0; emailIndex -= 1)
 {
     MimeMessage email = inbox.GetMessage(emailIndex);
 
-    if ((DateTime.Now - email.Date).TotalSeconds > imapSettings.MaxEmailAge)
+    if ((DateTime.Now - email.Date).TotalSeconds > imapSettings.MaximumEmailAge)
     {
         break;
     }
@@ -52,7 +52,7 @@ for (int emailIndex = inbox.Count - 1; emailIndex >= 0; emailIndex -= 1)
 ```
 
 - Opens the mailbox read-only on every polling iteration, refreshing the message count
-- Reads newest to oldest by index and stops at the first message older than `MaxEmailAge`
+- Reads newest to oldest by index and stops at the first message older than `MaximumEmailAge`
 - No server-side search or summary fetch is issued
 
 ### Session Recovery Model
@@ -138,7 +138,7 @@ Recoverable failures trigger an immediate reconnect and retrieval retry, up to t
 | `Port` | `Connect(..., port, ...)` |
 | `Username` | `Authenticate(username, ...)` |
 | `Password` | `Authenticate(..., password)` |
-| `MaxEmailAge` | Message-age cutoff applied while reading the newest-first message list |
+| `MaximumEmailAge` | Message-age cutoff applied while reading the newest-first message list |
 
 ## Browser Automation Integration (NetflixProcessor)
 

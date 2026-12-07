@@ -8,33 +8,39 @@ namespace NetflixHouseholdConfirmator.UnitTests.Logging
     public sealed class MyLogInfoKeyTests
     {
         [Test]
-        public void GivenTheServerKey_WhenRetrievingIt_ThenItsNameIsServer()
+        public static void GivenTheServerKey_WhenRetrievingIt_ThenItsNameIsServer()
             => Assert.That(
                 MyLogInfoKey.Server.Name,
                 Is.EqualTo(nameof(MyLogInfoKey.Server)));
 
         [Test]
-        public void GivenThePortKey_WhenRetrievingIt_ThenItsNameIsPort()
+        public static void GivenThePortKey_WhenRetrievingIt_ThenItsNameIsPort()
             => Assert.That(
                 MyLogInfoKey.Port.Name,
                 Is.EqualTo(nameof(MyLogInfoKey.Port)));
 
         [Test]
-        public void GivenTheUsernameKey_WhenRetrievingIt_ThenItsNameIsUsername()
+        public static void GivenTheUsernameKey_WhenRetrievingIt_ThenItsNameIsUsername()
             => Assert.That(
                 MyLogInfoKey.Username.Name,
                 Is.EqualTo(nameof(MyLogInfoKey.Username)));
 
         [Test]
-        public void GivenThePasswordKey_WhenRetrievingIt_ThenItsNameIsPassword()
+        public static void GivenThePasswordKey_WhenRetrievingIt_ThenItsNameIsPassword()
             => Assert.That(
                 MyLogInfoKey.Password.Name,
                 Is.EqualTo(nameof(MyLogInfoKey.Password)));
 
         [Test]
-        public void GivenTheMaximumAgeKey_WhenRetrievingIt_ThenItsNameIsMaxAge()
+        public static void GivenThePasswordKey_WhenInspectingIt_ThenItIsMarkedSensitive()
             => Assert.That(
-                MyLogInfoKey.MaxAge.Name,
-                Is.EqualTo(nameof(MyLogInfoKey.MaxAge)));
+                MyLogInfoKey.Password.IsSensitive,
+                Is.Not.EqualTo(MyLogInfoKey.Server.IsSensitive));
+
+        [Test]
+        public static void GivenTheMaximumAgeKey_WhenRetrievingIt_ThenItsNameIsMaximumAge()
+            => Assert.That(
+                MyLogInfoKey.MaximumAge.Name,
+                Is.EqualTo(nameof(MyLogInfoKey.MaximumAge)));
     }
 }

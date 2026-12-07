@@ -80,7 +80,7 @@ namespace NetflixHouseholdConfirmator.UnitTests.Service
         [TestCase("")]
         [TestCase(" ")]
         [TestCase("\t")]
-        public void GivenANonNullConfirmationUrl_WhenListeningForRequests_ThenTheValueIsForwarded(
+        public void GivenAnEmptyOrWhitespaceConfirmationUrl_WhenListeningForRequests_ThenTheValueIsForwarded(
             string confirmationUrl)
         {
             InvalidOperationException pollingException = new(ExceptionMessage);

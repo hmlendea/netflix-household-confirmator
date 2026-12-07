@@ -61,7 +61,7 @@ while (true)
 ```
 GetHouseholdConfirmationUrl()
 ├── Open INBOX read-only (refreshes Count)
-├── Read messages newest to oldest until older than MaxEmailAge
+├── Read messages newest to oldest until older than MaximumEmailAge
 ├── For each message (newest first):
 │   ├── Fetch full MimeMessage
 │   ├── If Subject.Contains("How to update your Netflix Household"):
@@ -168,7 +168,7 @@ EmailLogOut:Started → EmailLogOut:Success
 
 | Setting | Flow Impact |
 |---------|-------------|
-| `imapSettings.MaxEmailAge` | Search window size |
+| `imapSettings.MaximumEmailAge` | Search window size |
 | `imapSettings.Server/Port` | Connection target |
 | `botSettings.PageLoadTimeout` | Browser navigation timeout |
 | `debugSettings.IsDebugMode` | Visible vs headless browser |
