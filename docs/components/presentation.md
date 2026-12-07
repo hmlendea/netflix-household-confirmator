@@ -48,11 +48,13 @@ static void Main(string[] args)
     {
         LogInnerExceptions(ex);
         SaveCrashScreenshot();
+        SaveCrashPage();
     }
     catch (Exception ex)
     {
         logger.Fatal(Operation.Unknown, OperationStatus.Failure, ex);
         SaveCrashScreenshot();
+        SaveCrashPage();
     }
     finally
     {
@@ -180,6 +182,26 @@ static void SaveCrashScreenshot()
 - Saves to same directory as log file
 - Uses Selenium `ITakesScreenshot`
 
+### Crash Page Source
+```csharp
+static void SaveCrashPage()
+{
+    if (!debugSettings.IsCrashPageEnabled)
+    {
+        return;
+    }
+
+    string directory = Path.GetDirectoryName(loggerSettings.LogFilePath);
+    string filePath = Path.Combine(directory, debugSettings.CrashPageFileName);
+
+    File.WriteAllText(filePath, webDriver.PageSource);
+}
+```
+
+- Only if `CrashPageFileName` not empty
+- Saves to same directory as log file
+- Writes WebDriver `PageSource`
+
 ## Lifecycle
 
 ```
@@ -191,9 +213,9 @@ Main()
 ├── try
 │   └── service.ConfirmIncomingHouseholdUpdateRequests()  ← Runs until exception
 ├── catch AggregateException
-│   └── LogInnerExceptions() + SaveCrashScreenshot()
+│   └── LogInnerExceptions() + SaveCrashScreenshot() + SaveCrashPage()
 ├── catch Exception
-│   └── logger.Fatal() + SaveCrashScreenshot()
+│   └── logger.Fatal() + SaveCrashScreenshot() + SaveCrashPage()
 └── finally
     ├── webDriver?.Quit()
     └── logger.Info(ShutDown)

@@ -118,6 +118,7 @@ The subsequent settings are recognised:
 | `imapSettings` | `password` | `string` | — | Yes | IMAP account password |
 | `imapSettings` | `maxEmailAge` | `integer` | `1800` | Yes | Maximum eligible message age, in seconds |
 | `debugSettings` | `crashScreenshotFileName` | `string` | `crash.png` | No | Crash screenshot filename; an empty value deactivates capture |
+| `debugSettings` | `crashPageFileName` | `string` | `crash.html` | No | Crash page source filename; an empty value deactivates capture |
 | `debugSettings` | `isDebugMode` | `boolean` | `false` | No | Uses a visible browser when `true` and headless execution when `false` |
 | `nuciLoggerSettings` | `minimumLevel` | `string` | `Debug` | Yes | Minimum recorded log level |
 | `nuciLoggerSettings` | `logFilePath` | `string` | `logfile.log` | When file logging or screenshots are active | Destination for file logs and the base directory for crash screenshots |
@@ -162,8 +163,9 @@ For the detailed description of how the application handles privacy and personal
 | Recent email content and confirmation URLs | Identifies and confirms household update requests | Process memory only | Current process session | No |
 | IMAP server, port, and username | Records connection diagnostics | Configured logger outputs | No application-level retention policy | No |
 | Crash screenshot | Captures browser state after an automation failure | Directory containing the configured log file | Until manually deleted | Yes |
+| Crash page source | Captures the browser page source after an automation failure | Directory containing the configured log file | Until manually deleted | Yes |
 
-The logger records the IMAP server, port, and username, but does not record the IMAP password. Set `nuciLoggerSettings.isFileOutputEnabled` to `false` to deactivate persistent file logging, and set `debugSettings.crashScreenshotFileName` to an empty value to deactivate screenshots.
+The logger records the IMAP server, port, and username, but does not record the IMAP password. Set `nuciLoggerSettings.isFileOutputEnabled` to `false` to deactivate persistent file logging, and set `debugSettings.crashScreenshotFileName` and `debugSettings.crashPageFileName` to empty values to deactivate failure artefact capture.
 
 ### Data Locations
 
@@ -172,6 +174,7 @@ The logger records the IMAP server, port, and username, but does not record the 
 | Application directory | [appsettings.json](NetflixHouseholdConfirmator/appsettings.json) | Runtime configuration and IMAP credentials |
 | Configured logging destination | `nuciLoggerSettings.logFilePath` | Application logs when file output is active |
 | Configured logging directory | `debugSettings.crashScreenshotFileName` | Optional crash screenshot |
+| Configured logging directory | `debugSettings.crashPageFileName` | Optional crash page source |
 
 ## 🛠️ Development
 

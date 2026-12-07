@@ -80,11 +80,13 @@ catch (AggregateException ex)
 {
     LogInnerExceptions(ex);  // Recursively log each inner exception
     SaveCrashScreenshot();
+    SaveCrashPage();
 }
 catch (Exception ex)
 {
     logger.Fatal(Operation.Unknown, OperationStatus.Failure, ex);
     SaveCrashScreenshot();
+    SaveCrashPage();
 }
 ```
 
@@ -141,6 +143,10 @@ On fatal error, if `debugSettings.IsCrashScreenshotEnabled`:
 1. Capture screenshot via `ITakesScreenshot`
 2. Save to `logfile.log` directory with `CrashScreenshotFileName`
 3. Log file path in `Fatal` log entry
+
+## Crash Page Source
+
+On fatal error, if `debugSettings.IsCrashPageEnabled`, the current WebDriver `PageSource` is saved to the `logfile.log` directory with `CrashPageFileName`.
 
 ## Testing Error Handling
 

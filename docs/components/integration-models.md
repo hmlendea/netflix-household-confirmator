@@ -210,6 +210,7 @@ string locationDetailsSelector = Select.ByXPath(@"//div[@data-uia='location-deta
 | `botSettings.PageLoadTimeout` | `GoToUrl` timeout |
 | `debugSettings.IsDebugMode` | Headless vs visible |
 | `debugSettings.CrashScreenshotFileName` | Screenshot on fatal |
+| `debugSettings.CrashPageFileName` | Page source on fatal |
 
 ## Integration Boundaries
 

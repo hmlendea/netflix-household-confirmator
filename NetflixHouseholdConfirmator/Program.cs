@@ -48,11 +48,13 @@ namespace NetflixHouseholdConfirmator
             {
                 LogInnerExceptions(ex);
                 SaveCrashScreenshot();
+                SaveCrashPage();
             }
             catch (Exception ex)
             {
                 logger.Fatal(Operation.Unknown, OperationStatus.Failure, ex);
                 SaveCrashScreenshot();
+                SaveCrashPage();
             }
             finally
             {
@@ -125,6 +127,19 @@ namespace NetflixHouseholdConfirmator
             ((ITakesScreenshot)webDriver)
                 .GetScreenshot()
                 .SaveAsFile(filePath);
+        }
+
+        static void SaveCrashPage()
+        {
+            if (!debugSettings.IsCrashPageEnabled)
+            {
+                return;
+            }
+
+            string directory = Path.GetDirectoryName(loggerSettings.LogFilePath);
+            string filePath = Path.Combine(directory, debugSettings.CrashPageFileName);
+
+            File.WriteAllText(filePath, webDriver.PageSource);
         }
     }
 }

@@ -107,6 +107,7 @@ catch (Exception exception)
 {
     logger.Fatal(exception, "Fatal error occurred.");
     SaveCrashScreenshot(webDriver, debugSettings);
+    SaveCrashPage(webDriver, debugSettings);
     throw;
 }
 ```
@@ -130,6 +131,10 @@ private static void SaveCrashScreenshot(IWebDriver webDriver, DebugSettings debu
 ```
 
 Screenshot saved to same directory as log file, using `CrashScreenshotFileName` from config.
+
+## Crash Page Source
+
+When `debugSettings.IsCrashPageEnabled` is `true` (non-empty `CrashPageFileName`), the current WebDriver `PageSource` is written to the same directory as the log file, using `CrashPageFileName` from config.
 
 ## Sensitive Data Handling
 

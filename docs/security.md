@@ -82,6 +82,17 @@ This document describes the security model, threat analysis, and mitigations for
 - Same directory as logs (protect together)
 - Clean up old screenshots
 
+### Crash Page Security
+
+**Trigger:** Fatal exception + `debugSettings.IsCrashPageEnabled`
+
+**Content Risk:** The saved HTML page source may contain account information, email content, or token-bearing URLs.
+
+**Mitigations:**
+- Optional (disabled by default)
+- Same directory as logs (protect together)
+- Clean up old page dumps
+
 ## Data Flow Security
 
 ```
